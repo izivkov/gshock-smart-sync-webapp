@@ -7,6 +7,7 @@ import { analogueProtocol } from './protocols/AnalogueProtocol';
 export enum WATCH_MODEL {
     GA = "GA",
     GW = "GW",
+    GWG_B1000 = "GWG_B1000",
     DW_B5600 = "DW_B5600",
     DW = "DW",
     GMW = "GMW",
@@ -112,14 +113,22 @@ const DEFAULT_MODEL_INFO: Required<ModelInfo> = {
     settingsSize: 17
 };
 
+const gwModelInfo: ModelInfo = {
+    model: WATCH_MODEL.GW,
+    worldCitiesCount: 6, dstCount: 3,
+    hasAutoLight: true, hasReminders: true,
+    shortLightDuration: "2s", longLightDuration: "4s",
+    batteryLevelLowerLimit: 9, batteryLevelUpperLimit: 19,
+    hasStepCounterMock: false,
+};
+
 const modelList: ModelInfo[] = [
+    gwModelInfo,
     {
-        model: WATCH_MODEL.GW,
-        worldCitiesCount: 6, dstCount: 3,
-        hasAutoLight: true, hasReminders: true,
-        shortLightDuration: "2s", longLightDuration: "4s",
-        batteryLevelLowerLimit: 9, batteryLevelUpperLimit: 19,
-        hasStepCounterMock: false,
+        ...gwModelInfo,
+        model: WATCH_MODEL.GWG_B1000,
+        // Module 5713 reports a single DST group and rejects city slot 2.
+        worldCitiesCount: 2, dstCount: 1,
     },
     {
         model: WATCH_MODEL.DW_B5600,
@@ -319,7 +328,7 @@ const exactModelMap: Record<string, WATCH_MODEL> = {
     "GST-B400": WATCH_MODEL.GST,
     "MTG-B3000": WATCH_MODEL.MTG_B3000,
     "OCW-S7000": WATCH_MODEL.GENERIC,
-    "GWG-B1000": WATCH_MODEL.GW,
+    "GWG-B1000": WATCH_MODEL.GWG_B1000,
     "OCW-S400": WATCH_MODEL.GENERIC,
     "GA-B010": WATCH_MODEL.GA,
     "GBA-950": WATCH_MODEL.GA,
